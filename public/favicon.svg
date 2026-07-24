@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#2563eb" />
-  <text x="50%" y="50%" dy=".1em" text-anchor="middle" dominant-baseline="middle"
-        font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#fff">E</text>
+  <rect width="64" height="64" rx="14" fill="#b5533a" />
+  <text x="50%" y="52%" dy=".05em" text-anchor="middle" dominant-baseline="middle"
+        font-family="'Iowan Old Style', Palatino, Georgia, serif" font-size="36" font-weight="600" fill="#faf8f4">E</text>
 </svg>
