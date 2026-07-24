@@ -1,0 +1,158 @@
+---
+// A single shared layout used by every page. It renders the <head>,
+// a site-wide nav, and slots the page's content into <main>.
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Personal website of Erich Douglass' } = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
+];
+
+// Astro.url.pathname lets us highlight the active nav link.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="brand">Erich Douglass</a>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={path === item.href.replace(/\/$/, '') || undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>&copy; {new Date().getFullYear()} Erich Douglass</p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #ffffff;
+        --fg: #1a1a1a;
+        --muted: #666;
+        --accent: #2563eb;
+        --border: #e5e7eb;
+        --max-width: 42rem;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0f0f;
+          --fg: #e8e8e8;
+          --muted: #9a9a9a;
+          --accent: #60a5fa;
+          --border: #262626;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.6;
+      }
+
+      header,
+      main,
+      footer {
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-block: 1rem;
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        color: var(--fg);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+
+      nav a:hover,
+      nav a[aria-current] {
+        color: var(--accent);
+      }
+
+      main {
+        padding-block: 2.5rem;
+        min-height: 60vh;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      h1 {
+        line-height: 1.2;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding-block: 1.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </body>
+</html>

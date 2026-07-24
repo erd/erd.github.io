@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Resume · Erich Douglass" description="Resume of Erich Douglass">
+  <h1>Resume</h1>
+  <p class="lede">
+    <em>Replace the placeholder content below with your own experience.</em>
+    You can also link a PDF: drop it in <code>public/</code> and reference it
+    like <code>/resume.pdf</code>.
+  </p>
+
+  <section>
+    <h2>Experience</h2>
+
+    <article class="entry">
+      <header>
+        <h3>Job Title — Company</h3>
+        <span class="dates">2022 – Present</span>
+      </header>
+      <ul>
+        <li>Accomplishment or responsibility.</li>
+        <li>Another accomplishment, ideally with a measurable result.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <header>
+        <h3>Previous Title — Company</h3>
+        <span class="dates">2019 – 2022</span>
+      </header>
+      <ul>
+        <li>Accomplishment or responsibility.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <article class="entry">
+      <header>
+        <h3>Degree — University</h3>
+        <span class="dates">2015 – 2019</span>
+      </header>
+    </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <p>List key skills, tools, and languages here.</p>
+  </section>
+
+  <style>
+    .lede {
+      color: var(--muted);
+    }
+
+    section {
+      margin-block: 2rem;
+    }
+
+    .entry {
+      margin-block: 1.5rem;
+    }
+
+    .entry header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
+    .entry h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .dates {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+  </style>
+</Layout>
