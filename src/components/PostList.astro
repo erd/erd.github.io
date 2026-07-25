@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from '@/components/TagList.astro';
+import { formatDate } from '@/lib/formatDate';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li class="post">
+        <a href={`/blog/${post.id}/`} class="post-title">
+          {post.data.title}
+        </a>
+        <time datetime={post.data.published.toISOString()} class="post-date">
+          {formatDate(post.data.published)}
+        </time>
+        <p class="post-desc">{post.data.description}</p>
+        <TagList tags={post.data.tags} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post {
+    margin-block: 1.9rem;
+  }
+
+  .post-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--fg);
+  }
+
+  .post-title:hover {
+    color: var(--accent);
+  }
+
+  .post-date {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .post-desc {
+    margin: 0.45rem 0 0.6rem;
+    max-width: 42rem;
+    color: var(--muted);
+  }
+</style>

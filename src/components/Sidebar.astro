@@ -1,12 +1,11 @@
 ---
 // The fixed identity panel: avatar, name, role, in-site nav, and social links.
-// Edit the `role`, social `href`s, and swap the avatar image (see public/avatar.svg).
-const role = 'Software Engineer';
-
+// Edit the role text, social `href`s, and swap the avatar image (see public/avatar.png).
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
+  { href: '/blog', label: 'Writing' },
 ];
 
 const socials = [
@@ -41,7 +40,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <div class="identity">
     <img class="avatar" src="/avatar.png" alt="Erich Douglass" width="224" height="224" />
     <h1 class="name">Erich Douglass</h1>
-    <p class="role">{role}</p>
+    <p class="role">Software Engineer</p>
 
     <ul class="socials">
       {
@@ -72,7 +71,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       {
         nav.map((item) => {
           const href = item.href.replace(/\/$/, '') || '/';
-          const current = path === href;
+          // Non-home links stay active on their sub-pages (e.g. /blog/a-post).
+          const current =
+            href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
           return (
             <li>
               <a href={item.href} aria-current={current ? 'page' : undefined}>
