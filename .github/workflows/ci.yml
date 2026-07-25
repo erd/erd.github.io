@@ -1,0 +1,19 @@
+name: CI
+
+# Verify the site builds on every pull request, before it can be merged and
+# deployed. Mirrors the "build" step of the deploy workflow.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Build with Astro
+        uses: withastro/action@v6
