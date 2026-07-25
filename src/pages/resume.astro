@@ -4,63 +4,307 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Resume · Erich Douglass" description="Resume of Erich Douglass" eyebrow="Résumé">
   <h1>Resume</h1>
-  <p class="lede">
-    <em>Replace the placeholder content below with your own experience.</em>
-    You can also link a PDF: drop it in <code>public/</code> and reference it
-    like <code>/resume.pdf</code>.
-  </p>
 
   <section>
     <h2>Experience</h2>
 
     <article class="entry">
       <header>
-        <h3>Job Title — Company</h3>
-        <span class="dates">2022 – Present</span>
+        <h3>Lead Engineer — Hamlet</h3>
+        <span class="dates">2025 – Present</span>
       </header>
+      <p class="role-summary">
+        Turning local-government meetings and agendas into searchable,
+        analyzable data.
+      </p>
       <ul>
-        <li>Accomplishment or responsibility.</li>
-        <li>Another accomplishment, ideally with a measurable result.</li>
+        <li>
+          Scaled the Agenda Monitoring feature to ingest hundreds of agenda
+          documents per day, sourced from thousands of websites.
+        </li>
+        <li>
+          Built data pipelines that convert agendas from PDF to markdown,
+          extract their content, and use LLMs to categorize and tag relevant
+          agenda items.
+        </li>
+        <li>
+          Shipped Video Search, which scrapes, transcribes, and indexes City
+          Council and Planning Commission meetings with an embedding model to
+          power semantic search over what was said.
+        </li>
+        <li>
+          Designed Meeting Analysis, joining a meeting's agenda and transcript
+          to surface insights, extracting and categorizing action items and
+          linking them back to agenda topics for a pre- and post-meeting
+          throughline.
+        </li>
+        <li>
+          Launched a public API that lets customers access Hamlet's data
+          directly, enabling their data-science teams to build their own
+          analyses.
+        </li>
+        <li>
+          Rearchitected the application for faster deploys, higher engineering
+          velocity, and smoother collaboration with coding agents (e.g., Claude
+          Code, Codex).
+        </li>
       </ul>
     </article>
 
     <article class="entry">
       <header>
-        <h3>Previous Title — Company</h3>
-        <span class="dates">2019 – 2022</span>
+        <h3>Senior Software Engineer — DoorDash</h3>
+        <span class="dates">2018 – 2025</span>
       </header>
+
+      <div class="project">
+        <p class="project-name">Consumer Platform</p>
+        <p class="project-desc">
+          Powering DoorDash's consumer product experiences with shared
+          infrastructure.
+        </p>
+        <ul>
+          <li>
+            Launched the Consumer Mobile BFF (backend-for-frontend), moving the
+            consumer backend from a monolith toward microservices.
+          </li>
+          <li>Built the Consumer CMS powering in-app banners and promotions.</li>
+          <li>
+            Shipped Programmatic Carousels, letting local operators curate which
+            stores and products appear in mobile carousels by user and product
+            criteria.
+          </li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Experimentation Platform</p>
+        <p class="project-desc">
+          Rebuilding DoorDash's A/B testing platform for its second generation.
+        </p>
+        <ul>
+          <li>
+            Built the Experiment Configuration Portal and Configuration
+            Management Service, giving internal users a visual way to create and
+            manage experiments.
+          </li>
+          <li>
+            Created infrastructure to deploy experiment configurations across
+            DoorDash's server fleet.
+          </li>
+          <li>
+            Served as subject-matter expert, partnering with engineers and data
+            scientists to troubleshoot and debug live experiment configurations.
+          </li>
+          <li>
+            Gave internal talks and training on experiment design and best
+            practices.
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <header>
+        <h3>Pivotal</h3>
+        <span class="dates">2011 – 2018</span>
+      </header>
+
+      <div class="role">
+        <div class="role-header">
+          <p class="role-title">Senior Software Engineer</p>
+          <span class="dates">2015 – 2018</span>
+        </div>
+        <p class="role-summary">
+          Powering Pivotal's delivery teams with internal tooling.
+        </p>
+        <ul>
+          <li>
+            Led the effort to break a large monolithic Rails application into
+            Java microservices, then reused that service layer to bootstrap two
+            new applications.
+          </li>
+          <li>
+            Set up CI/CD infrastructure that let the team ship features into
+            acceptance and production quickly.
+          </li>
+          <li>Ramped the team up on Java, Spring, RxJava, React, and Redux.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-header">
+          <p class="role-title">Engineering Manager</p>
+          <span class="dates">2011 – 2015</span>
+        </div>
+        <p class="role-summary">
+          Coaching client teams on agile delivery while managing eight
+          developers.
+        </p>
+        <ul>
+          <li>
+            Ran regular 1-1s and gathered peer feedback to support direct
+            reports' career growth.
+          </li>
+          <li>
+            Partnered with office directors to staff direct reports onto
+            projects aligned with their career goals.
+          </li>
+          <li>
+            Coached client developers in pair programming and test-driven
+            development, and client product managers in agile project planning.
+          </li>
+          <li>Facilitated weekly project-planning meetings and retrospectives.</li>
+          <li>
+            Scoped prospective engagements, providing estimates that office
+            directors turned into client proposals.
+          </li>
+          <li>
+            Led teams of six to eight developers building web and mobile apps
+            across Android, Rails, Backbone, and AngularJS.
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <header>
+        <h3>Software Engineer — Hewlett-Packard</h3>
+        <span class="dates">2000 – 2011</span>
+      </header>
+      <p class="role-summary">
+        Building two enterprise data-center products end to end, from UI to
+        data layer.
+      </p>
+
+      <div class="project">
+        <p class="project-name">HP Insight Power Manager</p>
+        <p class="project-desc">
+          Discovering, configuring, and managing power topology for HP ProLiant
+          and BladeSystem hardware.
+        </p>
+        <ul>
+          <li>
+            Designed Flex UI for laying out data-center racks and rows, backed
+            by a Java/BlazeDS API for server-side configuration storage.
+          </li>
+          <li>
+            Built a Java subsystem that automatically analyzed power topologies
+            and flagged configuration errors, wired into HP Systems Insight
+            Manager's event-handling system.
+          </li>
+          <li>
+            Produced pre-recorded demos that drove interest with internal and
+            external customers and helped onboard new engineers.
+          </li>
+          <li>
+            Stood up the project's build and unit-test infrastructure in its
+            early phases.
+          </li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">HP Global Workload Manager</p>
+        <p class="project-desc">
+          Automating goal-based resource allocation for HP-UX systems.
+        </p>
+        <ul>
+          <li>
+            Developed and maintained the database back-end powering goal-based,
+            automated resource allocation.
+          </li>
+          <li>
+            Designed a data-storage API for configuration persistence and
+            retrieval, then partnered with internal teams to extend it to other
+            products in the suite.
+          </li>
+          <li>
+            Broadened database support to Oracle, SQL Server, and PostgreSQL
+            across HP-UX, Linux, and Windows.
+          </li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div class="skill-group">
+        <dt>Languages</dt>
+        <dd>Java, Kotlin, JavaScript, TypeScript, Ruby, Python</dd>
+      </div>
+      <div class="skill-group">
+        <dt>Frameworks</dt>
+        <dd>Next.js, Vercel, React, Spring, Spring Boot, Rails, FastAPI</dd>
+      </div>
+      <div class="skill-group">
+        <dt>AI / LLMs</dt>
+        <dd>Claude Code, Codex, LangChain / LangSmith, OpenRouter, Evals</dd>
+      </div>
+      <div class="skill-group">
+        <dt>Infrastructure</dt>
+        <dd class="infra">
+          <div><span class="sub">AWS</span>Lambda, Step Functions, RDS, S3, CloudFront, IAM</div>
+          <div><span class="sub">Databases</span>PostgreSQL, Neon, Oracle, SQL Server</div>
+          <div><span class="sub">Workflows</span>Temporal / Cadence, Inngest</div>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Open Source</h2>
+
+    <article class="entry">
+      <header>
+        <h3>
+          <a href="https://robolectric.org" target="_blank" rel="noopener">Robolectric</a>
+        </h3>
+        <span class="dates">2014 – 2016</span>
+      </header>
+      <p class="role-summary">
+        Test-driving Android app development.
+      </p>
       <ul>
-        <li>Accomplishment or responsibility.</li>
+        <li>
+          Served as primary maintainer, triaging issues, reviewing pull
+          requests, and cutting releases.
+        </li>
+        <li>
+          Contributed Java 7 and 8 compatibility, add-on shadow features, and
+          API support for KitKat (API 19) and Lollipop (API 21 &amp; 22).
+        </li>
       </ul>
     </article>
   </section>
 
   <section>
     <h2>Education</h2>
+
     <article class="entry">
       <header>
-        <h3>Degree — University</h3>
-        <span class="dates">2015 – 2019</span>
+        <h3>M.S. Computer Science — The University of Texas at Dallas</h3>
+        <span class="dates">2004 – 2006</span>
+      </header>
+    </article>
+
+    <article class="entry">
+      <header>
+        <h3>B.S. Computer Science — Missouri University of Science and Technology</h3>
+        <span class="dates">1996 – 2001</span>
       </header>
     </article>
   </section>
 
-  <section>
-    <h2>Skills</h2>
-    <p>List key skills, tools, and languages here.</p>
-  </section>
-
   <style>
-    .lede {
-      color: var(--muted);
-    }
-
     section {
-      margin-block: 2rem;
+      margin-block: 2.5rem;
     }
 
     .entry {
-      margin-block: 1.5rem;
+      margin-block: 1.75rem;
     }
 
     .entry header {
@@ -73,13 +317,109 @@ import Layout from '../layouts/Layout.astro';
 
     .entry h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
+      font-weight: 600;
     }
 
     .dates {
+      font-family: var(--font-mono);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       white-space: nowrap;
+    }
+
+    .role-summary {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Nested sub-blocks: products under a role, roles under a company. */
+    .project,
+    .role {
+      margin-block: 1.25rem;
+      border-left: 1px solid var(--border);
+      padding-left: 1.15rem;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 1rem;
+    }
+
+    .role-title {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .project-name {
+      margin: 0 0 0.15rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .project-desc {
+      margin: 0 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .entry ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .entry li {
+      margin-block: 0.35rem;
+    }
+
+    .skills {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: 0.25rem 1.5rem;
+      align-items: baseline;
+    }
+
+    .skill-group dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .skill-group dd {
+      margin: 0;
+    }
+
+    .infra {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .infra .sub {
+      display: inline-block;
+      min-width: 6rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 620px) {
+      .skill-group {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
     }
   </style>
 </Layout>
