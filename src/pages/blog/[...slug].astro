@@ -1,0 +1,140 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import TagList from '@/components/TagList.astro';
+import { formatDate } from '@/lib/formatDate';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} · Erich Douglass`}
+  description={post.data.description}
+  eyebrow="Writing"
+>
+  <article>
+    <h1>{post.data.title}</h1>
+    <time datetime={post.data.published.toISOString()} class="post-date">
+      {formatDate(post.data.published)}
+    </time>
+
+    <div class="post-tags">
+      <TagList tags={post.data.tags} />
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="back"><a href="/blog/">← Back to writing</a></p>
+  </article>
+
+  <style>
+    .post-date {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .post-tags {
+      margin-top: 0.85rem;
+    }
+
+    .prose {
+      margin-top: 2.25rem;
+      max-width: 44rem;
+      display: flow-root; /* contain floated images within the prose */
+    }
+
+    /* Markdown renders unscoped HTML, so target it with :global under .prose. */
+    .prose :global(h2) {
+      margin-top: 2rem;
+    }
+
+    .prose :global(h3) {
+      font-size: 1.15rem;
+      margin-top: 1.5rem;
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+      padding-left: 1.3rem;
+    }
+
+    .prose :global(li) {
+      margin-block: 0.35rem;
+    }
+
+    .prose :global(blockquote) {
+      margin: 1.25rem 0;
+      padding-left: 1rem;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .prose :global(pre) {
+      margin: 1.25rem 0;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+
+    .prose :global(img) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Float an image so body text wraps beside it. Add class="float-left"
+       (or float-right) to an <img> in the Markdown. */
+    .prose :global(.float-left) {
+      float: left;
+      max-width: 42%;
+      margin: 0.4rem 1.25rem 0.75rem 0;
+    }
+
+    .prose :global(.float-right) {
+      float: right;
+      max-width: 42%;
+      margin: 0.4rem 0 0.75rem 1.25rem;
+    }
+
+    @media (max-width: 620px) {
+      .prose :global(.float-left),
+      .prose :global(.float-right) {
+        float: none;
+        max-width: 100%;
+        margin: 1.25rem 0;
+      }
+    }
+
+    .prose :global(hr) {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    .back {
+      margin-top: 3rem;
+    }
+
+    .back a {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+  </style>
+</Layout>

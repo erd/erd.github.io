@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PostList from '@/components/PostList.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((post) => post.data.tags.includes(tag))
+        .sort((a, b) => b.data.published.getTime() - a.data.published.getTime()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Layout
+  title={`Tagged "${tag}" · Erich Douglass`}
+  description={`Writing tagged ${tag}`}
+  eyebrow="Writing"
+>
+  <h1>Tagged &ldquo;{tag}&rdquo;</h1>
+  <p class="back"><a href="/blog/">← All writing</a></p>
+
+  <PostList posts={posts} />
+
+  <style>
+    .back {
+      margin: -0.25rem 0 2rem;
+    }
+
+    .back a {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+  </style>
+</Layout>
