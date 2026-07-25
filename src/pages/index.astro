@@ -4,12 +4,66 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Erich Douglass">
   <h1>Hi, I'm Erich.</h1>
-  <p>
-    Welcome to my corner of the web, where I keep my resume, writing, and
-    assorted projects.
+  <p class="lede">
+    Software engineer building AI-powered products, after two decades shipping
+    everything from enterprise infrastructure to consumer platforms.
   </p>
-  <p>
-    Start with <a href="/about">a bit about me</a> or take a look at my
-    <a href="/resume">resume</a>.
+
+  <section class="now">
+    <h2 class="label">Currently</h2>
+    <ul>
+      <li>
+        Leading engineering at
+        <a href="https://myhamlet.com" target="_blank" rel="noopener">Hamlet</a>,
+        building civic-data products powered by LLMs.
+      </li>
+      <li>
+        Exploring how to build well alongside coding agents like Claude Code and
+        Codex.
+      </li>
+      <li>Reaching for TypeScript, Python, and Kotlin most days.</li>
+    </ul>
+  </section>
+
+  <p class="pathways">
+    Have a look at my <a href="/resume">resume</a>, read
+    <a href="/about">more about me</a>, or find me on
+    <a href="https://github.com/erd" target="_blank" rel="noopener">GitHub</a>.
   </p>
+
+  <style>
+    .lede {
+      max-width: 40rem;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .now {
+      margin-top: 2.75rem;
+    }
+
+    .label {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .now ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-width: 40rem;
+    }
+
+    .pathways {
+      margin-top: 2.75rem;
+      color: var(--muted);
+    }
+  </style>
 </Layout>
