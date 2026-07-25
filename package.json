@@ -7,9 +7,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "prepare": "husky",
+    "format": "prettier --write \"src/content/blog/**/*.md\"",
+    "format:check": "prettier --check \"src/content/blog/**/*.md\""
+  },
+  "lint-staged": {
+    "src/content/blog/**/*.md": "prettier --write"
   },
   "dependencies": {
     "astro": "^5.6.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.2.0",
+    "prettier": "^3.9.6"
   }
 }

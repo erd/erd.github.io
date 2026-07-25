@@ -27,6 +27,7 @@ npm run preview    # astro preview: serve the built dist/ locally
 - Work on a branch and open a PR; the `build` check must pass before merge. Merging to `main` auto-deploys the site.
 - This is a GitHub *user* site (`erd.github.io`), so it serves from the domain root. Do not set a `base` path in `astro.config.mjs`.
 - Import from `src/` with the `@/*` alias (e.g. `@/components/Sidebar.astro`), not relative paths. The alias is configured in `tsconfig.json`.
+- Markdown in `src/content/blog/` is formatted with Prettier (`npm run format`); other Markdown docs are left as hand-authored.
 - The design system lives in `src/layouts/Layout.astro` as CSS custom properties: the warm-minimal palette (`--bg`, `--fg`, `--accent`, `--border`) and type tokens (`--font-display`, `--font-body`, `--font-mono`). Reuse the tokens; do not hardcode colors or fonts.
 - Avoid em-dashes in user-facing prose (the `—` character); prefer commas, colons, or a reworded sentence. En-dashes (`–`) in numeric ranges are fine.
 - Never commit secrets or tokens.
